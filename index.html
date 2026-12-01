@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SPORT STORE — Sport kiyimlari, oyoq kiyimlari, sport anjomlari va fitness mahsulotlari internet-do‘koni">
+    <title>SPORT STORE | Premium Sport Kiyimlari va Anjomlari</title>
+
+    <!-- Google Fonts: Montserrat & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom CSS Files -->
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./responsive.css">
+</head>
+<body>
+
+    <!-- ==================== TOP UTILITY BAR ==================== -->
+    <div class="top-utility-bar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="top-promo-text">
+                <i class="fa-solid fa-bolt text-danger me-1"></i>
+                <span data-i18n="top_promo">500 000 so‘mdan yuqori xaridlarga bepul yetkazib berish!</span>
+            </div>
+            <div class="top-controls d-flex align-items-center gap-3">
+                <!-- Language Selector -->
+                <div class="lang-select-wrapper">
+                    <select id="languageSelect" class="form-select form-select-sm custom-lang-select" aria-label="Tilni tanlash">
+                        <option value="uz">🇺🇿 O‘zbek tili</option>
+                        <option value="en">🇬🇧 English</option>
+                        <option value="ru">🇷🇺 Русский</option>
+                    </select>
+                </div>
+
+                <!-- Dark / Light Mode Toggle -->
+                <button id="themeToggleBtn" class="btn btn-sm theme-toggle-btn" type="button" aria-label="Rejimni almashtirish">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                    <span id="themeText" data-i18n="dark_mode">Tungi rejim</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN HEADER & NAVBAR ==================== -->
+    <header class="main-header sticky-top" id="mainHeader">
+        <!-- Upper Header: Logo, Search, User Actions -->
+        <div class="header-upper border-bottom">
+            <div class="container">
+                <div class="header-upper-grid">
+                    <!-- Brand Logo -->
+                    <a href="#home" class="brand-logo nav-route" data-target="home">
+                        <span class="logo-icon"><i class="fa-solid fa-fire-flame-curved"></i></span>
+                        <span class="logo-text">SPORT <span class="text-sport-red">STORE</span></span>
+                    </a>
+
+                    <!-- Live Search Bar -->
+                    <div class="header-search-box">
+                        <form id="headerSearchForm" class="input-group">
+                            <input type="text" id="globalSearchInput" class="form-control" data-i18n-placeholder="search_placeholder" placeholder="Mahsulot, brend yoki kategoriya qidirish...">
+                            <button class="btn btn-sport-red" type="submit" aria-label="Qidirish">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- User Action Buttons (Equal Height & Aligned) -->
+                    <div class="header-actions">
+                        <!-- Wishlist Button -->
+                        <button type="button" class="action-icon-btn nav-route" data-target="wishlist-section" id="headerWishlistBtn">
+                            <div class="icon-wrap">
+                                <i class="fa-regular fa-heart"></i>
+                                <span class="badge-counter" id="wishlistCount">0</span>
+                            </div>
+                            <span class="action-label" data-i18n="nav_wishlist">Sevimlilar</span>
+                        </button>
+
+                        <!-- Cart Offcanvas Trigger -->
+                        <button type="button" class="action-icon-btn" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+                            <div class="icon-wrap">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                                <span class="badge-counter bg-sport-blue" id="cartCount">0</span>
+                            </div>
+                            <span class="action-label" data-i18n="nav_cart">Savatcha</span>
+                        </button>
+
+                        <!-- Guest Auth Buttons -->
+                        <div class="auth-buttons-group" id="guestAuthControls">
+                            <button type="button" class="btn btn-outline-sport btn-sm equal-nav-btn" data-bs-toggle="modal" data-bs-target="#authModal" data-auth-tab="login" data-i18n="nav_login">
+                                Kirish
+                            </button>
+                            <button type="button" class="btn btn-sport-red btn-sm equal-nav-btn" data-bs-toggle="modal" data-bs-target="#authModal" data-auth-tab="register" data-i18n="nav_register">
+                                Ro‘yxatdan o‘tish
+                            </button>
+                        </div>
+
+                        <!-- Logged-in User Profile Trigger -->
+                        <div class="user-profile-group d-none" id="loggedInUserControls">
+                            <button type="button" class="btn btn-sport-blue btn-sm equal-nav-btn nav-route" data-target="profile-section" id="openProfileBtn">
+                                <i class="fa-solid fa-user-check me-1"></i>
+                                <span id="headerUserName">Profil</span>
+                            </button>
+                        </div>
+
+                        <!-- Mobile Hamburger Button -->
+                        <button class="navbar-toggler mobile-menu-btn d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNavbar" aria-controls="primaryNavbar" aria-expanded="false" aria-label="Menyuni ochish">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lower Navbar: Equal-Spaced Navigation Links -->
+        <nav class="navbar navbar-expand-lg header-lower-nav">
+            <div class="container">
+                <div class="collapse navbar-collapse" id="primaryNavbar">
+                    <ul class="navbar-nav equal-navbar-list w-100">
+                        <li class="nav-item">
+                            <a class="nav-link nav-route active" href="#home" data-target="home" data-i18n="nav_home">Bosh sahifa</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-route" href="#catalog" data-target="catalog" data-filter-cat="all" data-i18n="nav_all_products">Barcha mahsulotlar</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-route" href="#catalog" data-target="catalog" data-filter-cat="apparel" data-i18n="nav_sportswear">Sport kiyimlari</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-route" href="#catalog" data-target="catalog" data-filter-cat="sneakers" data-i18n="nav_sneakers">Krossovkalar</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-route" href="#catalog" data-target="catalog" data-filter-cat="football" data-i18n="nav_football">Futbol anjomlari</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-route" href="#catalog" data-target="catalog" data-filter-cat="fitness" data-i18n="nav_fitness">Fitness anjomlari</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-route" href="#catalog" data-target="catalog" data-filter-cat="bags" data-i18n="nav_bags">Sport sumkalari</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-route" href="#brands-section" data-target="brands-section" data-i18n="nav_brands">Brendlar</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-route text-sport-red fw-bold" href="#discounts-section" data-target="discounts-section" data-i18n="nav_discounts">Chegirmalar</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-route" href="#about-section" data-target="about-section" data-i18n="nav_about">Biz haqimizda</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-route" href="#footer-contact" data-target="footer-contact" data-i18n="nav_contact">Aloqa</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main id="appMain">
+
+        <!-- ==================== 1. HERO BANNER ==================== -->
+        <section id="home" class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="container position-relative z-2">
+                <div class="row align-items-center min-vh-75 py-5">
+                    <div class="col-lg-7 text-white">
+                        <span class="hero-badge mb-3">
+                            <i class="fa-solid fa-medal me-2"></i>
+                            <span data-i18n="hero_badge">2026 PRO KO‘LLEKSIYA</span>
+                        </span>
+                        <h1 class="hero-title mb-3" data-i18n="hero_title">
+                            SPORT BILAN YANGI DARAJAGA CHIQING!
+                        </h1>
+                        <p class="hero-subtitle mb-4" data-i18n="hero_subtitle">
+                            Nike, Adidas, Puma va New Balance brendlarining original sport kiyimlari, yugurish krossovkalari hamda professional fitness anjomlari bir joyda.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="#catalog" class="btn btn-sport-red btn-lg px-4 py-3 fw-bold nav-route" data-target="catalog" data-filter-cat="all">
+                                <span data-i18n="hero_cta_shop">Xarid qilish</span>
+                                <i class="fa-solid fa-arrow-right ms-2"></i>
+                            </a>
+                            <a href="#discounts-section" class="btn btn-outline-light btn-lg px-4 py-3 fw-bold nav-route" data-target="discounts-section">
+                                <i class="fa-solid fa-percent me-2"></i>
+                                <span data-i18n="hero_cta_sale">Chegirmalarni ko‘rish</span>
+                            </a>
+                        </div>
+                        <!-- Quick Stats -->
+                        <div class="hero-stats row g-3 mt-4 pt-3 border-top border-secondary">
+                            <div class="col-4">
+                                <h3 class="mb-0 fw-black text-white">60+</h3>
+                                <small class="text-light opacity-75" data-i18n="stat_products">Original mahsulotlar</small>
+                            </div>
+                            <div class="col-4">
+                                <h3 class="mb-0 fw-black text-sport-red">15</h3>
+                                <small class="text-light opacity-75" data-i18n="stat_categories">Sport kategoriyalari</small>
+                            </div>
+                            <div class="col-4">
+                                <h3 class="mb-0 fw-black text-sport-blue">24/7</h3>
+                                <small class="text-light opacity-75" data-i18n="stat_delivery">Tezkor yetkazib berish</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 mt-5 mt-lg-0 text-center">
+                        <div class="hero-visual-card">
+                            <img src="images/hero-athlete.jpg" alt="SPORT STORE Professional Athlete" class="img-fluid hero-main-img" onerror="this.onerror=null; this.src='https://placehold.co/650x650/111317/FFFFFF?text=SPORT+STORE%0APRO+COLLECTION';">
+                            <div class="hero-floating-tag">
+                                <span class="badge bg-sport-red mb-1">-30% CHEGIRMA</span>
+                                <h6 class="mb-0 fw-bold">Nike Air Max & Adidas Ultraboost</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. 15 SPORT CATEGORIES ==================== -->
+        <section id="categories-section" class="py-5 section-surface">
+            <div class="container">
+                <div class="section-header d-flex justify-content-between align-items-end mb-4">
+                    <div>
+                        <span class="section-tag" data-i18n="cat_tag">KENG TANLOV</span>
+                        <h2 class="section-title mb-0" data-i18n="cat_title">Sport Kategoriyalari</h2>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-sport" id="resetCategoryBtn" data-i18n="show_all_cats">
+                        Barchasini ko‘rsatish
+                    </button>
+                </div>
+
+                <!-- 15 Categories Grid rendered dynamically by JS -->
+                <div class="categories-grid" id="categoriesGrid"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. HOME SHOWCASE: NEW, BESTSELLERS, DISCOUNTS ==================== -->
+        <section id="home-highlights" class="py-5">
+            <div class="container">
+                <!-- Showcase Tabs -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                    <div>
+                        <span class="section-tag" data-i18n="collection_tag">TANLANGAN TO‘PLAM</span>
+                        <h2 class="section-title mb-0" data-i18n="collection_title">Yangi Kolleksiya va Xitlar</h2>
+                    </div>
+                    <ul class="nav nav-pills showcase-pills" id="showcaseTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" data-showcase="new" type="button" data-i18n="tab_new">Yangi kolleksiya</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-showcase="bestseller" type="button" data-i18n="tab_bestseller">Eng ko‘p sotilgan</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-showcase="featured" type="button" data-i18n="tab_featured">Yangi mahsulotlar</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-showcase="discount" type="button" data-i18n="tab_discount">Chegirmadagi</button>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Showcase Products Row (8 items) -->
+                <div class="row g-4" id="showcaseProductsGrid"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. POPULAR BRANDS ==================== -->
+        <section id="brands-section" class="py-5 section-surface border-top border-bottom">
+            <div class="container">
+                <div class="text-center mb-4">
+                    <span class="section-tag" data-i18n="brands_tag">RASMIY HAMKORLAR</span>
+                    <h2 class="section-title" data-i18n="brands_title">Mashhur Sport Brendlari</h2>
+                </div>
+                <div class="row g-3 justify-content-center" id="brandsGrid">
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <button type="button" class="brand-card w-100" data-brand="Nike">
+                            <span class="brand-wordmark">NIKE</span>
+                            <small class="text-muted">Just Do It</small>
+                        </button>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <button type="button" class="brand-card w-100" data-brand="Adidas">
+                            <span class="brand-wordmark">ADIDAS</span>
+                            <small class="text-muted">Impossible Is Nothing</small>
+                        </button>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <button type="button" class="brand-card w-100" data-brand="Puma">
+                            <span class="brand-wordmark">PUMA</span>
+                            <small class="text-muted">Forever Faster</small>
+                        </button>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <button type="button" class="brand-card w-100" data-brand="New Balance">
+                            <span class="brand-wordmark">NEW BALANCE</span>
+                            <small class="text-muted">Fearlessly Independent</small>
+                        </button>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <button type="button" class="brand-card w-100" data-brand="Under Armour">
+                            <span class="brand-wordmark">UNDER ARMOUR</span>
+                            <small class="text-muted">The Only Way Is Through</small>
+                        </button>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <button type="button" class="brand-card w-100" data-brand="Sport Pro">
+                            <span class="brand-wordmark">SPORT PRO</span>
+                            <small class="text-muted">Pro Gear Equipment</small>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. FULL CATALOG WITH SEARCH & FILTERS (60+ PRODUCTS) ==================== -->
+        <section id="catalog" class="py-5">
+            <div class="container">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                    <div>
+                        <span class="section-tag" data-i18n="catalog_tag">TO‘LIQ KATALOG</span>
+                        <h2 class="section-title mb-0" data-i18n="catalog_title">Barcha Sport Mahsulotlari</h2>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <!-- Mobile Filter Toggle Button -->
+                        <button class="btn btn-outline-sport d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#filterSidebarCollapse" aria-expanded="false">
+                            <i class="fa-solid fa-sliders me-1"></i>
+                            <span data-i18n="filter_btn">Filterlar</span>
+                        </button>
+
+                        <!-- Sort Dropdown -->
+                        <select id="sortSelect" class="form-select custom-select-control" aria-label="Saralash">
+                            <option value="default" data-i18n="sort_default">Saralash: Standart</option>
+                            <option value="price-asc" data-i18n="sort_cheap">Eng arzon</option>
+                            <option value="price-desc" data-i18n="sort_expensive">Eng qimmat</option>
+                            <option value="newest" data-i18n="sort_newest">Eng yangi</option>
+                            <option value="bestseller" data-i18n="sort_bestseller">Eng ko‘p sotilgan</option>
+                            <option value="rating" data-i18n="sort_rating">Eng yuqori reyting</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Sidebar Filters -->
+                    <aside class="col-lg-3">
+                        <div class="collapse d-lg-block" id="filterSidebarCollapse">
+                            <div class="filter-panel p-4 rounded-4">
+                                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                                    <h5 class="mb-0 fw-bold">
+                                        <i class="fa-solid fa-filter text-sport-red me-2"></i>
+                                        <span data-i18n="filter_heading">Filterlash</span>
+                                    </h5>
+                                    <button type="button" class="btn btn-link btn-sm text-danger text-decoration-none p-0 fw-semibold" id="clearFiltersBtn" data-i18n="filter_clear">
+                                        Tozalash
+                                    </button>
+                                </div>
+
+                                <!-- Filter by Name -->
+                                <div class="mb-3">
+                                    <label for="filterNameInput" class="form-label fw-semibold small" data-i18n="filter_name">Mahsulot nomi</label>
+                                    <input type="text" id="filterNameInput" class="form-control form-control-sm" data-i18n-placeholder="filter_name_ph" placeholder="Masalan: Nike Air Max...">
+                                </div>
+
+                                <!-- Filter by Category (All 15 Categories) -->
+                                <div class="mb-3">
+                                    <label for="filterCategorySelect" class="form-label fw-semibold small" data-i18n="filter_category">Kategoriya</label>
+                                    <select id="filterCategorySelect" class="form-select form-select-sm"></select>
+                                </div>
+
+                                <!-- Filter by Brand -->
+                                <div class="mb-3">
+                                    <label for="filterBrandSelect" class="form-label fw-semibold small" data-i18n="filter_brand">Brend</label>
+                                    <select id="filterBrandSelect" class="form-select form-select-sm">
+                                        <option value="all" data-i18n="all_brands">Barcha brendlar</option>
+                                        <option value="Nike">Nike</option>
+                                        <option value="Adidas">Adidas</option>
+                                        <option value="Puma">Puma</option>
+                                        <option value="New Balance">New Balance</option>
+                                        <option value="Under Armour">Under Armour</option>
+                                        <option value="Wilson">Wilson</option>
+                                        <option value="Everlast">Everlast</option>
+                                        <option value="Giant">Giant</option>
+                                        <option value="Speedo">Speedo</option>
+                                        <option value="Garmin">Garmin</option>
+                                        <option value="Sport Pro">Sport Pro</option>
+                                    </select>
+                                </div>
+
+                                <!-- Filter by Price Range -->
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold small" data-i18n="filter_price">Narx oralig‘i (so‘m)</label>
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <input type="number" id="filterMinPrice" class="form-control form-control-sm" data-i18n-placeholder="min_price" placeholder="Min">
+                                        </div>
+                                        <div class="col-6">
+                                            <input type="number" id="filterMaxPrice" class="form-control form-control-sm" data-i18n-placeholder="max_price" placeholder="Max">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Filter by Size -->
+                                <div class="mb-3">
+                                    <label for="filterSizeSelect" class="form-label fw-semibold small" data-i18n="filter_size">O‘lcham</label>
+                                    <select id="filterSizeSelect" class="form-select form-select-sm">
+                                        <option value="all" data-i18n="all_sizes">Barcha o‘lchamlar</option>
+                                        <option value="S">S</option>
+                                        <option value="M">M</option>
+                                        <option value="L">L</option>
+                                        <option value="XL">XL</option>
+                                        <option value="40">40</option>
+                                        <option value="41">41</option>
+                                        <option value="42">42</option>
+                                        <option value="43">43</option>
+                                        <option value="44">44</option>
+                                        <option value="Standard">Standard / Universal</option>
+                                    </select>
+                                </div>
+
+                                <!-- Filter by Color -->
+                                <div class="mb-3">
+                                    <label for="filterColorSelect" class="form-label fw-semibold small" data-i18n="filter_color">Rang</label>
+                                    <select id="filterColorSelect" class="form-select form-select-sm">
+                                        <option value="all" data-i18n="all_colors">Barcha ranglar</option>
+                                        <option value="Qora" data-i18n="color_black">Qora</option>
+                                        <option value="Oq" data-i18n="color_white">Oq</option>
+                                        <option value="Qizil" data-i18n="color_red">Qizil</option>
+                                        <option value="Ko‘k" data-i18n="color_blue">Ko‘k</option>
+                                        <option value="Kulrang" data-i18n="color_gray">Kulrang</option>
+                                        <option value="Yashil" data-i18n="color_green">Yashil</option>
+                                        <option value="Sariq" data-i18n="color_yellow">Sariq</option>
+                                    </select>
+                                </div>
+
+                                <!-- Filter by Rating -->
+                                <div class="mb-3">
+                                    <label for="filterRatingSelect" class="form-label fw-semibold small" data-i18n="filter_rating">Minimal reyting</label>
+                                    <select id="filterRatingSelect" class="form-select form-select-sm">
+                                        <option value="0" data-i18n="all_ratings">Barcha reytinglar</option>
+                                        <option value="4.8">4.8 ★ va yuqori</option>
+                                        <option value="4.5">4.5 ★ va yuqori</option>
+                                        <option value="4.0">4.0 ★ va yuqori</option>
+                                    </select>
+                                </div>
+
+                                <!-- Filter by Discount Only -->
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" id="filterDiscountOnly">
+                                    <label class="form-check-label small fw-semibold" for="filterDiscountOnly" data-i18n="filter_discount_only">
+                                        Faqat chegirmadagi mahsulotlar
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- Catalog Products Grid -->
+                    <div class="col-lg-9">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <p class="mb-0 text-muted small">
+                                <span data-i18n="found_count_label">Topilgan mahsulotlar:</span>
+                                <strong id="catalogResultCount" class="text-body">60</strong>
+                            </p>
+                            <div id="activeFilterBadges" class="d-flex flex-wrap gap-1"></div>
+                        </div>
+
+                        <div class="row g-4" id="catalogProductsGrid"></div>
+
+                        <!-- Empty Search State -->
+                        <div id="emptyCatalogState" class="text-center py-5 d-none">
+                            <i class="fa-solid fa-box-open fa-3x text-muted mb-3"></i>
+                            <h4 data-i18n="no_products_found">Hech qanday mahsulot topilmadi</h4>
+                            <p class="text-muted" data-i18n="no_products_desc">Qidiruv so‘zini yoki filter parametrlarini o‘zgartirib ko‘ring.</p>
+                            <button type="button" class="btn btn-sport-red" id="emptyResetBtn" data-i18n="filter_clear">Filterlarni tozalash</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. DISCOUNTS & SPECIAL OFFERS SECTION ==================== -->
+        <section id="discounts-section" class="py-5 section-surface border-top">
+            <div class="container">
+                <!-- Promo Action Banners -->
+                <div class="row g-4 mb-5">
+                    <div class="col-md-6">
+                        <div class="promo-banner promo-banner-red p-4 p-lg-5 rounded-4 text-white h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <span class="badge bg-white text-danger fw-bold mb-2" data-i18n="promo_1_badge">HAFTALIK AKSIYA -35%</span>
+                                <h3 class="fw-black mb-2" data-i18n="promo_1_title">Yugurish va Fitness To‘plami</h3>
+                                <p class="opacity-90 mb-4" data-i18n="promo_1_desc">Krossovka + Sport futbolka + Shortik to‘plamini 35% chegirma bilan xarid qiling!</p>
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-light fw-bold text-danger filter-discount-trigger" data-i18n="promo_btn">
+                                    Aksiyadan foydalanish
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="promo-banner promo-banner-blue p-4 p-lg-5 rounded-4 text-white h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <span class="badge bg-white text-primary fw-bold mb-2" data-i18n="promo_2_badge">PRO FUTBOL PAKETI -25%</span>
+                                <h3 class="fw-black mb-2" data-i18n="promo_2_title">Professional Futbol Anjomlari</h3>
+                                <p class="opacity-90 mb-4" data-i18n="promo_2_desc">Butsalar, original FIFA to‘pi va darvozabon qo‘lqoplariga maxsus narxlar.</p>
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-light fw-bold text-primary nav-route" data-target="catalog" data-filter-cat="football" data-i18n="promo_btn">
+                                    Aksiyadan foydalanish
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Discounted Products Grid -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <span class="section-tag text-danger" data-i18n="discount_tag">MAXSUS NARXLAR</span>
+                        <h2 class="section-title mb-0" data-i18n="discount_title">Chegirmadagi Mahsulotlar</h2>
+                    </div>
+                </div>
+                <div class="row g-4" id="discountProductsGrid"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. WISHLIST SECTION ==================== -->
+        <section id="wishlist-section" class="py-5 border-top">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <span class="section-tag" data-i18n="wishlist_tag">SAQLANGANLAR</span>
+                        <h2 class="section-title mb-0" data-i18n="wishlist_title">Sevimli Mahsulotlarim</h2>
+                    </div>
+                    <button type="button" class="btn btn-outline-danger btn-sm" id="clearWishlistBtn" data-i18n="clear_wishlist">
+                        Sevimlilarni tozalash
+                    </button>
+                </div>
+                <div class="row g-4" id="wishlistProductsGrid"></div>
+                <div id="emptyWishlistState" class="text-center py-5">
+                    <i class="fa-regular fa-heart fa-3x text-muted mb-3"></i>
+                    <h5 data-i18n="wishlist_empty">Sevimlilar ro‘yxati hozircha bo‘sh</h5>
+                    <p class="text-muted small" data-i18n="wishlist_empty_desc">Mahsulot kartasidagi yurakcha belgisini bosib sevimlilarga qo‘shishingiz mumkin.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. USER CABINET / PROFILE SECTION ==================== -->
+        <section id="profile-section" class="py-5 section-surface border-top d-none">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <span class="section-tag" data-i18n="profile_tag">SHAXSIY KABINET</span>
+                        <h2 class="section-title mb-0" data-i18n="profile_title">Foydalanuvchi Kabineti</h2>
+                    </div>
+                    <button type="button" class="btn btn-outline-danger btn-sm" id="logoutBtn">
+                        <i class="fa-solid fa-right-from-bracket me-1"></i>
+                        <span data-i18n="logout_btn">Tizimdan chiqish</span>
+                    </button>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Profile Navigation Sidebar -->
+                    <div class="col-lg-3">
+                        <div class="profile-nav-card p-3 rounded-4">
+                            <div class="text-center pb-3 mb-3 border-bottom">
+                                <div class="profile-avatar mx-auto mb-2">
+                                    <i class="fa-solid fa-user-astronaut fa-2x"></i>
+                                </div>
+                                <h6 class="fw-bold mb-0" id="profileSidebarName">Foydalanuvchi</h6>
+                                <small class="text-muted" id="profileSidebarEmail">user@sportstore.uz</small>
+                            </div>
+                            <div class="nav flex-column nav-pills" id="profileTabs" role="tablist">
+                                <button class="nav-link active text-start" data-bs-toggle="pill" data-bs-target="#tab-personal" type="button">
+                                    <i class="fa-solid fa-id-card me-2"></i><span data-i18n="prof_personal">Shaxsiy ma’lumotlar</span>
+                                </button>
+                                <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#tab-orders" type="button">
+                                    <i class="fa-solid fa-box me-2"></i><span data-i18n="prof_orders">Buyurtmalar tarixi</span>
+                                </button>
+                                <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#tab-addresses" type="button">
+                                    <i class="fa-solid fa-location-dot me-2"></i><span data-i18n="prof_addresses">Yetkazib berish manzillari</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Content Tabs -->
+                    <div class="col-lg-9">
+                        <div class="tab-content profile-content-card p-4 rounded-4">
+                            <!-- Personal Info & Edit -->
+                            <div class="tab-pane fade show active" id="tab-personal">
+                                <h5 class="fw-bold mb-3" data-i18n="prof_edit_title">Shaxsiy ma’lumotlarni tahrirlash</h5>
+                                <form id="editProfileForm" class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-semibold" data-i18n="first_name">Ism</label>
+                                        <input type="text" id="profFirstName" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-semibold" data-i18n="last_name">Familiya</label>
+                                        <input type="text" id="profLastName" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-semibold" data-i18n="phone">Telefon raqami</label>
+                                        <input type="tel" id="profPhone" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-semibold" data-i18n="email">Email</label>
+                                        <input type="email" id="profEmail" class="form-control" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-sport-red" data-i18n="save_changes">O‘zgarishlarni saqlash</button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <!-- Orders History -->
+                            <div class="tab-pane fade" id="tab-orders">
+                                <h5 class="fw-bold mb-3" data-i18n="prof_orders">Buyurtmalar tarixi</h5>
+                                <div id="userOrdersList"></div>
+                            </div>
+
+                            <!-- Delivery Addresses -->
+                            <div class="tab-pane fade" id="tab-addresses">
+                                <h5 class="fw-bold mb-3" data-i18n="prof_addresses">Yetkazib berish manzillari</h5>
+                                <form id="saveAddressForm" class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <input type="text" id="savedRegionInput" class="form-control" data-i18n-placeholder="region_ph" placeholder="Viloyat / Shahar" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input type="text" id="savedStreetInput" class="form-control" data-i18n-placeholder="street_ph" placeholder="Ko‘cha va uy raqami" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-sport-blue btn-sm" data-i18n="add_address">Manzilni saqlash</button>
+                                    </div>
+                                </form>
+                                <div id="savedAddressesList"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 9. ABOUT US & CUSTOMER REVIEWS ==================== -->
+        <section id="about-section" class="py-5 border-top">
+            <div class="container">
+                <div class="row g-4 align-items-center mb-5">
+                    <div class="col-lg-6">
+                        <span class="section-tag" data-i18n="about_tag">BIZ HAQIMIZDA</span>
+                        <h2 class="section-title mb-3" data-i18n="about_title">Nega aynan SPORT STORE?</h2>
+                        <p class="text-muted mb-4" data-i18n="about_desc">
+                            SPORT STORE — bu professional sportchilar va faol hayot tarzini sevuvchilar uchun yaratilgan zamonaviy sport ekotizimi. Biz faqat sertifikatlangan original brend mahsulotlarini O‘zbekiston bo‘ylab tezkor yetkazib beramiz.
+                        </p>
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <div class="feature-mini-box p-3 rounded-3">
+                                    <i class="fa-solid fa-shield-halved text-sport-red fa-lg mb-2"></i>
+                                    <h6 class="fw-bold mb-1" data-i18n="feat_1_title">100% Original Kafolat</h6>
+                                    <small class="text-muted" data-i18n="feat_1_desc">Rasmiy distribyutorlardan keltirilgan mahsulotlar.</small>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="feature-mini-box p-3 rounded-3">
+                                    <i class="fa-solid fa-truck-fast text-sport-blue fa-lg mb-2"></i>
+                                    <h6 class="fw-bold mb-1" data-i18n="feat_2_title">Tezkor Yetkazish</h6>
+                                    <small class="text-muted" data-i18n="feat_2_desc">Toshkent ichida 24 soatda, viloyatlarga 2-3 kunda.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customer Review Form -->
+                    <div class="col-lg-6">
+                        <div class="review-form-card p-4 rounded-4">
+                            <h5 class="fw-bold mb-3">
+                                <i class="fa-solid fa-star text-warning me-2"></i>
+                                <span data-i18n="leave_review_title">Mijoz fikrini qoldirish</span>
+                            </h5>
+                            <form id="customerReviewForm" class="row g-3">
+                                <div class="col-md-6">
+                                    <input type="text" id="reviewAuthorInput" class="form-control" data-i18n-placeholder="your_name" placeholder="Ismingiz" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" id="reviewProductInput" class="form-control" data-i18n-placeholder="product_name_ph" placeholder="Mahsulot nomi (masalan: Nike Air Max)" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <select id="reviewRatingSelect" class="form-select">
+                                        <option value="5">★★★★★ (5.0 - A’lo)</option>
+                                        <option value="4">★★★★☆ (4.0 - Yaxshi)</option>
+                                        <option value="3">★★★☆☆ (3.0 - O‘rtacha)</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <textarea id="reviewTextInput" class="form-control" rows="2" data-i18n-placeholder="review_text_ph" placeholder="Mahsulot sifati haqida fikringiz..." required></textarea>
+                                </div>
+                                <div class="col-12 d-flex justify-content-between align-items-center">
+                                    <small class="text-muted" data-i18n="demo_review_note">* Demo rejim: sharh brauzerda saqlanadi.</small>
+                                    <button type="submit" class="btn btn-sport-red" data-i18n="submit_review">Fikr yuborish</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Reviews List -->
+                <div class="mb-3">
+                    <span class="section-tag" data-i18n="reviews_tag">MIJOZLAR FIKRI</span>
+                    <h3 class="section-title" data-i18n="reviews_title">Xaridorlarimiz Sharhlari</h3>
+                </div>
+                <div class="row g-4" id="customerReviewsGrid"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer id="footer-contact" class="site-footer pt-5 pb-4">
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom border-secondary">
+                <div class="col-lg-4">
+                    <a href="#home" class="brand-logo text-white mb-3 d-inline-flex">
+                        <span class="logo-icon"><i class="fa-solid fa-fire-flame-curved"></i></span>
+                        <span class="logo-text">SPORT <span class="text-sport-red">STORE</span></span>
+                    </a>
+                    <p class="text-light opacity-75 small mb-3" data-i18n="footer_about">
+                        SPORT STORE — O‘zbekistondagi eng yirik zamonaviy sport kiyimlari, krossovkalar va professional fitness anjomlari internet-do‘koni.
+                    </p>
+                    <div class="social-links d-flex gap-2">
+                        <a href="https://instagram.com" target="_blank" rel="noopener" class="social-circle" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://t.me" target="_blank" rel="noopener" class="social-circle" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener" class="social-circle" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-2">
+                    <h6 class="text-white fw-bold mb-3" data-i18n="footer_links_title">Bo‘limlar</h6>
+                    <ul class="list-unstyled footer-links small">
+                        <li><a href="#home" class="nav-route" data-target="home" data-i18n="nav_home">Bosh sahifa</a></li>
+                        <li><a href="#catalog" class="nav-route" data-target="catalog" data-filter-cat="all" data-i18n="nav_all_products">Barcha mahsulotlar</a></li>
+                        <li><a href="#discounts-section" class="nav-route" data-target="discounts-section" data-i18n="nav_discounts">Chegirmalar</a></li>
+                        <li><a href="#about-section" class="nav-route" data-target="about-section" data-i18n="nav_about">Biz haqimizda</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <h6 class="text-white fw-bold mb-3" data-i18n="footer_info_title">Ma’lumotlar</h6>
+                    <ul class="list-unstyled footer-links small">
+                        <li><a href="#infoModal" data-bs-toggle="modal" data-info-type="delivery" data-i18n="footer_delivery">Yetkazib berish haqida</a></li>
+                        <li><a href="#infoModal" data-bs-toggle="modal" data-info-type="terms" data-i18n="footer_terms">Foydalanish shartlari</a></li>
+                        <li><a href="#infoModal" data-bs-toggle="modal" data-info-type="privacy" data-i18n="footer_privacy">Maxfiylik siyosati</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3">
+                    <h6 class="text-white fw-bold mb-3" data-i18n="footer_contact_title">Aloqa</h6>
+                    <ul class="list-unstyled text-light opacity-75 small footer-contact-list">
+                        <li class="mb-2"><i class="fa-solid fa-phone text-sport-red me-2"></i> +998 (90) 123-45-67</li>
+                        <li class="mb-2"><i class="fa-solid fa-envelope text-sport-blue me-2"></i> info@sportstore.uz</li>
+                        <li class="mb-2"><i class="fa-solid fa-location-dot text-sport-red me-2"></i> <span data-i18n="footer_address">Toshkent sh., Amir Temur shoh ko‘chasi, 108</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center pt-3 text-light opacity-75 small">
+                <p class="mb-0">&copy; 2026 SPORT STORE. <span data-i18n="footer_rights">Barcha huquqlar himoyalangan.</span></p>
+                <div class="payment-badges d-flex gap-2 mt-2 mt-sm-0">
+                    <span class="badge bg-secondary">UZCARD</span>
+                    <span class="badge bg-secondary">HUMO</span>
+                    <span class="badge bg-primary">CLICK</span>
+                    <span class="badge bg-info text-dark">PAYME</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SHOPPING CART OFFCANVAS ==================== -->
+    <div class="offcanvas offcanvas-end custom-offcanvas" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">
+                <i class="fa-solid fa-bag-shopping text-sport-red me-2"></i>
+                <span data-i18n="cart_title">Savatcha</span>
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Yopish"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <!-- Cart Items Container -->
+            <div id="cartItemsContainer" class="flex-grow-1 overflow-auto pe-1"></div>
+
+            <!-- Empty Cart State -->
+            <div id="emptyCartState" class="text-center my-auto py-5">
+                <i class="fa-solid fa-cart-shopping fa-3x text-muted mb-3"></i>
+                <h5 data-i18n="cart_empty">Savatchangiz bo‘sh</h5>
+                <p class="text-muted small" data-i18n="cart_empty_desc">Xaridni boshlash uchun mahsulotlarni savatchaga qo‘shing.</p>
+            </div>
+
+            <!-- Cart Totals & Checkout Button -->
+            <div id="cartSummaryBox" class="border-top pt-3 mt-3 d-none">
+                <div class="d-flex justify-content-between mb-2 small">
+                    <span class="text-muted" data-i18n="cart_subtotal">Mahsulotlar narxi:</span>
+                    <strong id="cartSubtotalAmount">0 so‘m</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-2 small">
+                    <span class="text-muted" data-i18n="cart_shipping">Yetkazib berish:</span>
+                    <strong id="cartShippingAmount">30 000 so‘m</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-3 fs-5 border-top pt-2">
+                    <span class="fw-bold" data-i18n="cart_total">Jami summa:</span>
+                    <strong class="text-sport-red" id="cartTotalAmount">0 so‘m</strong>
+                </div>
+                <button type="button" class="btn btn-sport-red w-100 py-2 fw-bold" id="proceedCheckoutBtn" data-i18n="checkout_btn">
+                    Buyurtma berish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PRODUCT DETAILS MODAL ==================== -->
+    <div class="modal fade" id="productDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content custom-modal">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title fw-bold" id="modalProductCategoryBadge">Kategoriya</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Yopish"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4">
+                        <!-- Gallery Column -->
+                        <div class="col-md-6">
+                            <div class="modal-main-img-box rounded-4 overflow-hidden mb-3">
+                                <img id="modalMainImg" src="" alt="Mahsulot rasmi" class="img-fluid w-100">
+                            </div>
+                            <div class="d-flex gap-2 justify-content-center" id="modalThumbnails"></div>
+                        </div>
+
+                        <!-- Details & Options Column -->
+                        <div class="col-md-6 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="badge bg-sport-blue" id="modalProductBrand">NIKE</span>
+                                    <span class="text-warning fw-bold" id="modalProductRating">4.9 ★</span>
+                                </div>
+                                <h3 class="fw-bold mb-2" id="modalProductTitle">Mahsulot nomi</h3>
+                                <div class="mb-3">
+                                    <span class="fs-4 fw-black text-sport-red me-2" id="modalProductPrice">0 so‘m</span>
+                                    <span class="text-muted text-decoration-line-through small" id="modalProductOldPrice"></span>
+                                </div>
+                                <p class="text-muted small mb-3" id="modalProductDesc">Tavsif</p>
+
+                                <!-- Size Selection -->
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small" data-i18n="select_size">O‘lchamni tanlang:</label>
+                                    <div class="d-flex flex-wrap gap-2" id="modalSizeOptions"></div>
+                                </div>
+
+                                <!-- Color Selection -->
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small" data-i18n="select_color">Rangni tanlang:</label>
+                                    <div class="d-flex flex-wrap gap-2" id="modalColorOptions"></div>
+                                </div>
+
+                                <!-- Quantity & Stock -->
+                                <div class="d-flex align-items-center gap-3 mb-3">
+                                    <div class="quantity-stepper">
+                                        <button type="button" class="btn btn-sm" id="modalQtyMinus">-</button>
+                                        <input type="number" id="modalQtyInput" value="1" min="1" max="20" readonly>
+                                        <button type="button" class="btn btn-sm" id="modalQtyPlus">+</button>
+                                    </div>
+                                    <span class="badge bg-success-subtle text-success border border-success" id="modalStockBadge" data-i18n="in_stock">Sotuvda mavjud</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-2 pt-2">
+                                <button type="button" class="btn btn-sport-red flex-grow-1 py-2 fw-bold" id="modalAddToCartBtn">
+                                    <i class="fa-solid fa-cart-plus me-2"></i>
+                                    <span data-i18n="add_to_cart">Savatchaga qo‘shish</span>
+                                </button>
+                                <button type="button" class="btn btn-outline-danger px-3" id="modalWishlistBtn" aria-label="Sevimlilarga qo‘shish">
+                                    <i class="fa-regular fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CHECKOUT MODAL ==================== -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content custom-modal">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title fw-bold">
+                        <i class="fa-solid fa-credit-card text-sport-red me-2"></i>
+                        <span data-i18n="checkout_modal_title">Buyurtmani rasmiylashtirish</span>
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Yopish"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="checkoutForm" class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold" data-i18n="first_name">Ism *</label>
+                            <input type="text" id="orderFirstName" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold" data-i18n="last_name">Familiya *</label>
+                            <input type="text" id="orderLastName" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold" data-i18n="phone">Telefon raqami *</label>
+                            <input type="tel" id="orderPhone" class="form-control" placeholder="+998 90 123 45 67" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold" data-i18n="email">Email *</label>
+                            <input type="email" id="orderEmail" class="form-control" placeholder="name@example.com" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold" data-i18n="region">Viloyat *</label>
+                            <select id="orderRegion" class="form-select" required>
+                                <option value="Toshkent shahri">Toshkent shahri</option>
+                                <option value="Toshkent viloyati">Toshkent viloyati</option>
+                                <option value="Samarqand">Samarqand</option>
+                                <option value="Buxoro">Buxoro</option>
+                                <option value="Farg‘ona">Farg‘ona</option>
+                                <option value="Andijon">Andijon</option>
+                                <option value="Namangan">Namangan</option>
+                                <option value="Xorazm">Xorazm</option>
+                                <option value="Qashqadaryo">Qashqadaryo</option>
+                                <option value="Surxondaryo">Surxondaryo</option>
+                                <option value="Navoiy">Navoiy</option>
+                                <option value="Jizzax">Jizzax</option>
+                                <option value="Sirdaryo">Sirdaryo</option>
+                                <option value="Qoraqalpog‘iston">Qoraqalpog‘iston</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold" data-i18n="district">Shahar yoki tuman *</label>
+                            <input type="text" id="orderDistrict" class="form-control" required>
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label small fw-semibold" data-i18n="street">Ko‘cha *</label>
+                            <input type="text" id="orderStreet" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-semibold" data-i18n="house_num">Uy raqami *</label>
+                            <input type="text" id="orderHouse" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold" data-i18n="delivery_method">Yetkazib berish usuli</label>
+                            <select id="orderDeliveryMethod" class="form-select">
+                                <option value="courier" data-i18n="del_courier">Kuryer orqali (30 000 so‘m / 500k+ bepul)</option>
+                                <option value="pickup" data-i18n="del_pickup">Do‘kondan olib ketish (Bepul)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold" data-i18n="payment_method">To‘lov usuli</label>
+                            <select id="orderPaymentMethod" class="form-select">
+                                <option value="Naqd pul" data-i18n="pay_cash">Naqd pul</option>
+                                <option value="Bank kartasi" data-i18n="pay_card">Bank kartasi (Uzcard / Humo)</option>
+                                <option value="Click">Click</option>
+                                <option value="Payme">Payme</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-semibold" data-i18n="order_note">Buyurtma haqida izoh</label>
+                            <textarea id="orderNote" class="form-control" rows="2"></textarea>
+                        </div>
+
+                        <!-- Order Summary Before Confirmation -->
+                        <div class="col-12">
+                            <div class="checkout-summary-box p-3 rounded-3">
+                                <h6 class="fw-bold mb-2" data-i18n="order_items_summary">Buyurtma tarkibi:</h6>
+                                <div id="checkoutItemsPreview" class="small mb-2"></div>
+                                <div class="d-flex justify-content-between border-top pt-2 fw-bold">
+                                    <span data-i18n="cart_total">Jami summa:</span>
+                                    <span class="text-sport-red" id="checkoutFinalTotal">0 so‘m</span>
+                                </div>
+                                <small class="text-muted d-block mt-1" data-i18n="demo_payment_notice">
+                                    * Eslatma: Bu frontend demo buyurtma tizimi. Haqiqiy Click/Payme onlayn tranzaksiyalar uchun backend server va rasmiy merchant API ulanishi talab etiladi.
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-sport-red w-100 py-2 fw-bold" data-i18n="confirm_order_btn">
+                                Buyurtmani tasdiqlash
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== AUTH MODAL (LOGIN & REGISTER) ==================== -->
+    <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content custom-modal">
+                <div class="modal-header border-bottom">
+                    <ul class="nav nav-pills" id="authModalTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active fw-bold" id="login-tab-btn" data-bs-toggle="pill" data-bs-target="#loginTabPane" type="button" data-i18n="nav_login">Kirish</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-bold" id="register-tab-btn" data-bs-toggle="pill" data-bs-target="#registerTabPane" type="button" data-i18n="nav_register">Ro‘yxatdan o‘tish</button>
+                        </li>
+                    </ul>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Yopish"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="tab-content">
+                        <!-- Login Form -->
+                        <div class="tab-pane fade show active" id="loginTabPane">
+                            <form id="loginForm" novalidate>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold" data-i18n="login_identifier">Email yoki telefon raqami</label>
+                                    <input type="text" id="loginIdentifier" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold" data-i18n="password">Parol</label>
+                                    <div class="input-group">
+                                        <input type="password" id="loginPassword" class="form-control" required>
+                                        <button class="btn btn-outline-secondary toggle-password-btn" type="button" data-target="loginPassword">
+                                            <i class="fa-regular fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="loginErrorBox" class="alert alert-danger py-2 small d-none"></div>
+                                <button type="submit" class="btn btn-sport-red w-100 fw-bold py-2" data-i18n="nav_login">Kirish</button>
+                            </form>
+                        </div>
+
+                        <!-- Register Form -->
+                        <div class="tab-pane fade" id="registerTabPane">
+                            <form id="registerForm" novalidate>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-6">
+                                        <label class="form-label small fw-semibold" data-i18n="first_name">Ism</label>
+                                        <input type="text" id="regFirstName" class="form-control" required>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label small fw-semibold" data-i18n="last_name">Familiya</label>
+                                        <input type="text" id="regLastName" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold" data-i18n="phone">Telefon raqami</label>
+                                    <input type="tel" id="regPhone" class="form-control" placeholder="+998 90 123 45 67" required>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold" data-i18n="email">Email</label>
+                                    <input type="email" id="regEmail" class="form-control" placeholder="user@example.com" required>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold" data-i18n="password">Parol</label>
+                                    <div class="input-group">
+                                        <input type="password" id="regPassword" class="form-control" minlength="6" required>
+                                        <button class="btn btn-outline-secondary toggle-password-btn" type="button" data-target="regPassword">
+                                            <i class="fa-regular fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold" data-i18n="confirm_password">Parolni tasdiqlash</label>
+                                    <div class="input-group">
+                                        <input type="password" id="regConfirmPassword" class="form-control" minlength="6" required>
+                                        <button class="btn btn-outline-secondary toggle-password-btn" type="button" data-target="regConfirmPassword">
+                                            <i class="fa-regular fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="registerErrorBox" class="alert alert-danger py-2 small d-none"></div>
+                                <button type="submit" class="btn btn-sport-blue w-100 fw-bold py-2" data-i18n="nav_register">Ro‘yxatdan o‘tish</button>
+                            </form>
+                        </div>
+
+                        <small class="text-muted d-block mt-3 text-center" data-i18n="demo_auth_notice">
+                            * Frontend demo autentifikatsiya (localStorage). Haqiqiy akkauntlar xavfsizligi uchun backend va ma’lumotlar bazasi talab qilinadi.
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER INFO MODAL ==================== -->
+    <div class="modal fade" id="infoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content custom-modal">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title fw-bold" id="infoModalTitle">Ma’lumot</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Yopish"></button>
+                </div>
+                <div class="modal-body" id="infoModalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;">
+        <div id="liveToast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body fw-semibold" id="toastMessage">Xabar</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Yopish"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery 3.7 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

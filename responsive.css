@@ -1,0 +1,212 @@
+/* ==========================================================================
+   SPORT STORE — RESPONSIVE STYLESHEET (responsive.css)
+   Breakpoints: Desktop (>1199px), Laptop (<=1199px), Tablet (<=991px),
+                Mobile (<=767px), Small Mobile (<=575px)
+   ========================================================================== */
+
+/* ==================== LARGE LAPTOP & DESKTOP (<= 1199px) ==================== */
+@media (max-width: 1199.98px) {
+    .equal-navbar-list .nav-link {
+        font-size: 0.78rem;
+        padding: 0.7rem 0.3rem !important;
+    }
+
+    .categories-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .product-img-wrapper {
+        height: 225px;
+    }
+}
+
+/* ==================== TABLET & MOBILE NAV COLLAPSE (<= 991px) ==================== */
+@media (max-width: 991.98px) {
+    .header-upper-grid {
+        grid-template-columns: 1fr auto;
+        gap: 0.75rem;
+    }
+
+    .header-search-box {
+        order: 3;
+        grid-column: 1 / -1;
+        max-width: 100%;
+    }
+
+    .header-actions {
+        gap: 0.4rem;
+    }
+
+    .action-icon-btn {
+        min-width: 52px;
+        padding: 0.25rem 0.35rem;
+    }
+
+    .action-icon-btn .action-label {
+        font-size: 0.66rem;
+    }
+
+    .equal-nav-btn {
+        font-size: 0.76rem;
+        padding: 0 0.65rem;
+        height: 34px;
+    }
+
+    /* Mobile / Tablet Vertical Navbar */
+    .header-lower-nav {
+        border-bottom: none;
+    }
+
+    .equal-navbar-list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.5rem 0 1rem;
+    }
+
+    .equal-navbar-list .nav-item {
+        text-align: left;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .equal-navbar-list .nav-item:last-child {
+        border-bottom: none;
+    }
+
+    .equal-navbar-list .nav-link {
+        justify-content: flex-start;
+        padding: 0.65rem 0.75rem !important;
+        height: auto;
+        font-size: 0.92rem;
+    }
+
+    .equal-navbar-list .nav-link::after {
+        display: none;
+    }
+
+    .categories-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .section-title {
+        font-size: 1.55rem;
+    }
+}
+
+/* ==================== MOBILE PHONES (<= 767px) ==================== */
+@media (max-width: 767.98px) {
+    .top-utility-bar {
+        font-size: 0.74rem;
+    }
+
+    .top-promo-text {
+        display: none;
+    }
+
+    .top-controls {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.5rem !important;
+    }
+
+    .brand-logo {
+        font-size: 1.2rem;
+    }
+
+    .logo-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 0.95rem;
+    }
+
+    .auth-buttons-group {
+        display: none !important;
+    }
+
+    .hero-section .min-vh-75 {
+        min-height: auto;
+        padding-top: 2.5rem !important;
+        padding-bottom: 2.5rem !important;
+    }
+
+    .hero-title {
+        font-size: 1.85rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.94rem;
+    }
+
+    .hero-main-img {
+        max-height: 290px;
+    }
+
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.7rem;
+    }
+
+    .category-tile {
+        padding: 0.85rem 0.6rem;
+    }
+
+    .product-img-wrapper {
+        height: 200px;
+    }
+
+    .product-title {
+        font-size: 0.92rem;
+    }
+
+    .current-price {
+        font-size: 1rem;
+    }
+
+    .custom-select-control {
+        min-width: 150px;
+        font-size: 0.82rem;
+    }
+
+    .modal-main-img-box {
+        height: 240px;
+    }
+
+    .custom-offcanvas {
+        width: 100% !important;
+        max-width: 400px;
+    }
+}
+
+/* ==================== SMALL PHONES (<= 575px) ==================== */
+@media (max-width: 575.98px) {
+    .action-icon-btn {
+        min-width: 44px;
+        padding: 0.2rem;
+    }
+
+    .action-icon-btn .action-label {
+        display: none;
+    }
+
+    .product-img-wrapper {
+        height: 180px;
+    }
+
+    .product-actions-row {
+        grid-template-columns: 1fr;
+    }
+
+    .showcase-pills {
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap !important;
+        padding-bottom: 4px;
+    }
+
+    .showcase-pills .nav-link {
+        white-space: nowrap;
+        font-size: 0.78rem;
+        margin-left: 0;
+        margin-right: 0.35rem;
+    }
+}
